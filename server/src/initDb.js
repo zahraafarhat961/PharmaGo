@@ -93,7 +93,8 @@ export async function initializeDatabase() {
   }
 
   // Step 5: Seed user, pharmacist, and patient
-  const defaultPassHash = await bcrypt.hash('123456', 10);
+  const defaultPassHash = await bcrypt.hash(process.env.DEMO_CUSTOMER_PASSWORD, 10);
+const adminPassHash = await bcrypt.hash(process.env.DEMO_ADMIN_PASSWORD, 10);
 
   // 1. Pharmacist account
   const [pharmaUser] = await dbConn.query(
