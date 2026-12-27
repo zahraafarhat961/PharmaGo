@@ -1,0 +1,735 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  /* Green Dark Pharmacy Palette */
+  --navy: #141f1a;
+  --navy-2: #1e2d26;
+  --cobalt: #15803d;
+  --cobalt-dark: #116631;
+  --sky: #eaf7ef;
+  --snow: #f8fcfa;
+  --rose: #f2a93b;
+  --white: #ffffff;
+  --text: #16221c;
+  --muted: #5c6e64;
+  --line: #dcece2;
+  --head: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Mapped PharmaGo Tokens */
+  --pg-primary: #15803d;
+  --pg-primary-hover: #116631;
+  --pg-primary-light: #eaf7ef;
+  --pg-accent: #f2a93b;
+  --pg-dark: #141f1a;
+  --pg-dark-2: #1e2d26;
+  --pg-slate: #16221c;
+  --pg-muted: #5c6e64;
+  --pg-light-bg: #f8fcfa;
+  --pg-card-border: #dcece2;
+  --pg-gradient: linear-gradient(135deg, #141f1a 0%, #1e2d26 55%, #116631 100%);
+  --pg-gradient-crimson: linear-gradient(135deg, #15803d 0%, #116631 100%);
+  --pg-gradient-subtle: linear-gradient(135deg, #f8fcfa 0%, #eaf7ef 100%);
+
+  /* Bootstrap Primary Overrides */
+  --bs-primary: #15803d;
+  --bs-primary-rgb: 21, 128, 61;
+  --bs-link-color: #15803d;
+  --bs-link-hover-color: #116631;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+body {
+  font-family: var(--body);
+  background-color: var(--white);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6, .font-head {
+  font-family: var(--head);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Bootstrap Color Utility Alignment */
+.text-primary {
+  color: var(--cobalt) !important;
+}
+.bg-primary {
+  background-color: var(--cobalt) !important;
+}
+.bg-primary-subtle {
+  background-color: var(--sky) !important;
+  color: var(--cobalt) !important;
+}
+.border-primary {
+  border-color: var(--cobalt) !important;
+}
+.btn-primary {
+  background-color: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: background 0.2s;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--cobalt-dark);
+  border-color: var(--cobalt-dark);
+  color: #ffffff;
+}
+.btn-outline-primary {
+  color: var(--cobalt);
+  border-color: var(--cobalt);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.btn-outline-primary:hover {
+  background-color: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #ffffff;
+}
+
+/* Custom Concept Buttons */
+.btn-pharmago {
+  background: var(--cobalt);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  padding: 0.72rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: background 0.2s ease;
+}
+
+.btn-pharmago:hover, .btn-pharmago:focus {
+  background: var(--cobalt-dark);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.btn-pharmago-outline {
+  border: 1.5px solid var(--cobalt);
+  color: var(--cobalt);
+  background: transparent;
+  font-weight: 700;
+  padding: 0.65rem 1.45rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.btn-pharmago-outline:hover {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.btn-rose {
+  background: var(--rose);
+  color: var(--navy);
+  border: none;
+  font-weight: 700;
+  padding: 0.72rem 1.5rem;
+  border-radius: 12px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-rose:hover, .btn-rose:focus {
+  background: #f7bb5c;
+  color: var(--navy);
+}
+
+.btn-hero-light {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 700;
+  padding: 0.72rem 1.5rem;
+  border-radius: 12px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-hero-light:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Badges */
+.badge-rx {
+  background-color: var(--sky);
+  color: var(--cobalt-dark);
+  border: 1px solid #f7c5c9;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 99px;
+}
+
+.badge-otc {
+  background-color: #e2f7ec;
+  color: #13794a;
+  border: 1px solid #a7e8c6;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 99px;
+}
+
+/* Modern Concept Cards */
+.pharmago-card {
+  background: var(--snow);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+/* Disable hover movement on admin portal sections, cards & sidebar */
+.admin-portal-shell .pharmago-card,
+.admin-portal-shell .pharmago-card:hover,
+.admin-portal-shell .card:hover,
+.admin-sidebar-card:hover {
+  transform: none !important;
+  transition: none !important;
+}
+
+.admin-sidebar-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.admin-nav-link {
+  color: var(--text) !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-link:hover {
+  background-color: var(--sky) !important;
+  color: var(--cobalt) !important;
+}
+
+.admin-nav-link.active {
+  background-color: var(--cobalt) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+@media (min-width: 992px) {
+  .admin-sidebar-sticky {
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+}
+
+/* Page Sub-Headers */
+.pharmago-header {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.pharmago-header::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: -180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 128, 61, 0.42), transparent 68%);
+  pointer-events: none;
+}
+
+.pharmago-header > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark Concept Navbar */
+.pharmago-navbar {
+  background-color: rgba(20, 31, 26, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pharmago-navbar .nav-link {
+  color: #cfc6cf !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.pharmago-navbar .nav-link:hover,
+.pharmago-navbar .nav-link.active-nav {
+  color: #ffffff !important;
+}
+
+.pharmago-pill-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--rose) 50%, #ffffff 50%);
+  display: inline-block;
+  transform: rotate(-35deg);
+  flex-shrink: 0;
+}
+
+.navbar-brand .brand-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--cobalt);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+/* Concept Home Sections */
+.ng-hero {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 5.5rem 0 6.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ng-hero::before {
+  content: "";
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  right: -120px;
+  top: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 128, 61, 0.5), transparent 68%);
+  pointer-events: none;
+}
+
+.ng-hero-title {
+  font-family: var(--head);
+  font-size: clamp(2.5rem, 5.5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.ng-hero-lead {
+  color: #c9bfca;
+  font-size: 1.15rem;
+  max-width: 52ch;
+}
+
+.ng-trust {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #c9bfca;
+  font-size: 0.92rem;
+}
+
+.ng-trust b {
+  display: block;
+  color: #ffffff;
+  font-family: var(--head);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.ng-panel {
+  background: #ffffff;
+  color: var(--text);
+  border-radius: 26px;
+  padding: 30px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.ng-panel-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ng-panel-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--sky);
+  flex: none;
+  position: relative;
+}
+
+.ng-panel-dot::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 17px;
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cobalt) 50%, var(--rose) 50%);
+  transform: rotate(-30deg);
+}
+
+.ng-status {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #e2f7ec;
+  color: #13794a;
+  white-space: nowrap;
+}
+
+.ng-status.wait {
+  background: #fff0d6;
+  color: #9a6200;
+}
+
+.ng-float {
+  position: absolute;
+  right: -14px;
+  bottom: -22px;
+  background: var(--rose);
+  color: var(--navy);
+  border-radius: 16px;
+  padding: 13px 18px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 18px 30px -14px rgba(242, 169, 59, 0.7);
+}
+
+.ng-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  background: var(--cobalt);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.ng-ico.amber {
+  background: var(--rose);
+  color: var(--navy);
+}
+
+.ng-ico.navy {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.ng-how-section {
+  background: var(--sky);
+  padding: 5.5rem 0;
+}
+
+.ng-step-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 28px 24px;
+  box-shadow: 0 18px 40px -26px rgba(28, 26, 31, 0.35);
+  height: 100%;
+}
+
+.ng-step-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.ng-step-num.crimson { background: var(--cobalt); }
+.ng-step-num.amber { background: var(--rose); color: var(--navy); }
+.ng-step-num.wine { background: #0f5132; }
+
+.ng-band {
+  background: var(--cobalt);
+  color: #ffffff;
+  border-radius: 30px;
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ng-band::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  right: -90px;
+  bottom: -110px;
+  pointer-events: none;
+}
+
+.ng-band b {
+  font-family: var(--head);
+  font-size: 2.8rem;
+  line-height: 1;
+  display: block;
+}
+
+.ng-band span {
+  display: block;
+  margin-top: 8px;
+  color: #d1fae5;
+  font-size: 0.95rem;
+}
+
+.ng-checks {
+  list-style: none;
+  padding: 0;
+  margin-top: 26px;
+  display: grid;
+  gap: 16px;
+}
+
+.ng-checks li {
+  padding-left: 42px;
+  position: relative;
+  color: var(--muted);
+}
+
+.ng-checks strong {
+  color: var(--text);
+  display: block;
+}
+
+.ng-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--sky);
+}
+
+.ng-checks li::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  width: 11px;
+  height: 6px;
+  border-left: 2.5px solid var(--cobalt);
+  border-bottom: 2.5px solid var(--cobalt);
+  transform: rotate(-45deg);
+}
+
+.ng-visit {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 5.5rem 0;
+}
+
+.ng-info-box {
+  background: var(--navy-2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  padding: 34px;
+}
+
+.ng-hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+
+.ng-hours td {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ng-hours td:last-child {
+  text-align: right;
+  color: #cfc6cf;
+}
+
+/* Sidebar for Dashboard Layouts */
+.dashboard-sidebar {
+  background: var(--snow);
+  border-right: 1px solid var(--line);
+  min-height: calc(100vh - 76px);
+}
+
+.dashboard-sidebar .nav-link {
+  color: var(--text);
+  padding: 0.75rem 1.15rem;
+  font-weight: 500;
+  border-radius: 12px;
+  margin: 0.2rem 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.dashboard-sidebar .nav-link:hover {
+  background-color: var(--sky);
+  color: var(--cobalt);
+}
+
+.dashboard-sidebar .nav-link.active {
+  background: var(--sky);
+  color: var(--cobalt);
+  font-weight: 700;
+  border-left: 4px solid var(--cobalt);
+}
+
+/* AI Floating Chat Widget */
+.ai-floating-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1050;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 28px rgba(21, 128, 61, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s ease;
+}
+
+.ai-floating-btn:hover {
+  background: var(--cobalt-dark);
+  transform: scale(1.08);
+}
+
+.ai-chat-window {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 380px;
+  max-width: 90vw;
+  height: 520px;
+  max-height: 80vh;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 28px 56px -18px rgba(28, 26, 31, 0.35);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeInChat 0.2s ease-out;
+}
+
+@keyframes fadeInChat {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chat-bubble-ai {
+  background-color: var(--snow);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 0.75rem 1rem;
+  border-radius: 16px 16px 16px 4px;
+  max-width: 85%;
+  font-size: 0.9rem;
+}
+
+.chat-bubble-user {
+  background: var(--cobalt);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 16px 16px 4px 16px;
+  max-width: 85%;
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+
+/* Health status badges */
+.health-status-normal {
+  background-color: #e2f7ec;
+  color: #13794a;
+}
+.health-status-elevated {
+  background-color: #fff0d6;
+  color: #9a6200;
+}
+.health-status-high {
+  background-color: var(--sky);
+  color: var(--cobalt-dark);
+}
+
+/* Sticky footer utility */
+.main-content {
+  flex: 1 0 auto;
+}
+.footer-section {
+  flex-shrink: 0;
+  background: var(--navy);
+  color: #968c98;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 620px) {
+  .ng-band {
+    grid-template-columns: 1fr;
+    padding: 32px;
+  }
+  .ng-float {
+    right: 8px;
+  }
+}

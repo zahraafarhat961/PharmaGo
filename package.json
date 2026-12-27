@@ -1,0 +1,21 @@
+{
+  "name": "pharmago",
+  "version": "1.0.0",
+  "description": "PharmaGo - Digital Community Pharmacy & Clinical Healthcare System",
+  "scripts": {
+    "server": "npm --prefix server start",
+    "server:dev": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build",
+    "init:db": "node server/src/initDb.js"
+  },
+  "keywords": [
+    "pharmacy",
+    "healthcare",
+    "react",
+    "nodejs",
+    "mysql",
+    "bootstrap"
+  ],
+  "author": "PharmaGo Development Team"
+}
