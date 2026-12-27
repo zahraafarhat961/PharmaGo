@@ -6,7 +6,7 @@ import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const _dirname = path.dirname(_filename);
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
 export async function initializeDatabase() {
@@ -16,14 +16,14 @@ export async function initializeDatabase() {
   const port = parseInt(process.env.DB_PORT || '3306', 10);
   const dbName = process.env.DB_NAME || 'pharmago_db';
 
-  console.log(`Connecting to MySQL at ${host}:${port} as ${user}...`);
+  console.log(Connecting to MySQL at ${host}:${port} as ${user}...);
 
   // Step 1: Connect without database and create database if missing
   const rootConn = await mysql.createConnection({ host, user, password, port });
-  await rootConn.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
+  await rootConn.query(CREATE DATABASE IF NOT EXISTS \${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
   await rootConn.end();
 
-  // Step 2: Connect to the specific database with multipleStatements enabled
+  // Step 2: Connect to the specific database
   const dbConn = await mysql.createConnection({
     host,
     user,
@@ -33,31 +33,15 @@ export async function initializeDatabase() {
     multipleStatements: true
   });
 
-  // Read and apply table.sql
+  // Read and apply table.sql safely
   const tableSqlPath = path.join(__dirname, '../../table.sql');
-  if (fs.existsSync(tableSqlPath)) {
-    console.log(`Applying schema from ${tableSqlPath}...`);
-    // Drop existing tables and views safely based on their actual type in information_schema
-    const [existingObjects] = await dbConn.query(
-      'SELECT TABLE_NAME, TABLE_TYPE FROM information_schema.TABLES WHERE TABLE_SCHEMA = ?',
-      [dbName]
-    );
-    if (existingObjects.length > 0) {
-      await dbConn.query('SET FOREIGN_KEY_CHECKS = 0;');
-      for (const obj of existingObjects) {
-        const safeName = obj.TABLE_NAME.replace(/`/g, '``');
-        if (obj.TABLE_TYPE === 'VIEW') {
-          await dbConn.query(`DROP VIEW IF EXISTS \`${safeName}\`;`);
-        } else {
-          await dbConn.query(`DROP TABLE IF EXISTS \`${safeName}\`;`);
-        }
-      }
-      await dbConn.query('SET FOREIGN_KEY_CHECKS = 1;');
-    }
 
+  if (fs.existsSync(tableSqlPath)) {
     const sqlContent = fs.readFileSync(tableSqlPath, 'utf8');
+
     await dbConn.query(sqlContent);
-    console.log('table.sql schema applied successfully.');
+
+    console.log('Database schema is ready.');
   }
 
   // Step 3: Seed initial categories (only id and name)
@@ -75,7 +59,7 @@ export async function initializeDatabase() {
     `);
   }
 
-  // Step 4: Seed initial products (with bar_code_serial; removed generic_name, discount_price, package_size, strength, side_effects, comparison_notes)
+  // Step 4: Seed initial products
   const [products] = await dbConn.query('SELECT COUNT(*) as cnt FROM products');
   if (products[0].cnt === 0) {
     console.log('Seeding initial catalog products...');
@@ -90,14 +74,14 @@ export async function initializeDatabase() {
       (4, 'La Roche-Posay Anthelios SPF50+', 'BAR-LRP-050', 'La Roche-Posay', 'Fluid', 22.00, 'Ultra-light daily sunscreen providing broad spectrum protection against UVA/UVB rays for sensitive skin.', 'Apply liberally 15 minutes before sun exposure. Reapply every 2 hours.', 0, 'https://myholdal.com/cdn/shop/files/Untitleddesign_16_61b5b918-8053-4d0d-81f9-de66919e94a6.png?v=1757398999'),
       (6, 'Omron M3 Automatic Blood Pressure Monitor', 'BAR-OMR-003', 'Omron Healthcare', 'Digital Device', 65.00, 'Clinically validated upper arm blood pressure monitor with easy high-blood-pressure indicator and irregular heartbeat detector.', 'Rest for 5 minutes before reading. Place cuff 2cm above elbow level.', 0, 'https://www.curelinehealthcare.com/cdn/shop/files/Omron-Bloodpressure-M3-Comfort-Afib-Box.png?v=1781949390&width=1000'),
       (2, 'Cetamol 500mg Generic', 'BAR-CET-500', 'Benta Pharma', 'Tablet', 1.80, 'Cost-effective generic paracetamol with equivalent bioequivalence.', '1 to 2 tablets every 4 to 6 hours as required.', 0, 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=60'),
-      (1, 'Atorva 20mg Generic', 'BAR-ATO-020', 'Pharmaline', 'Tablet', 11.50, 'Bioequivalent generic atorvastatin lowering LDL cholesterol.', 'Take 1 tablet daily with or without food.', 1, 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=500&auto=format&fit=crop&q=60'),
+      (1, 'Atorva 20mg Generic', 'BAR-ATO-020', 'Pharmaline', 'Film-Coated Tablet', 11.50, 'Bioequivalent generic atorvastatin lowering LDL cholesterol.', 'Take 1 tablet daily with or without food.', 1, 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=500&auto=format&fit=crop&q=60'),
       (1, 'Amoxicillin 500mg', 'BAR-AMX-500', 'Julphar', 'Capsule', 9.00, 'Penicillin-class broad-spectrum antibiotic for ear, throat, sinus, and urinary bacterial infections.', 'Take 1 capsule every 8 hours for 7 days. Complete full course. Avoid if allergic to penicillin.', 1, NULL),
       (1, 'Azithromycin 500mg', 'BAR-AZI-500', 'Sandoz', 'Tablet', 12.75, 'Macrolide antibiotic suitable for respiratory and skin infections, often used as a penicillin alternative.', 'Take 1 tablet once daily for 3 days as prescribed.', 1, NULL),
       (2, 'Ibuprofen 400mg', 'BAR-IBU-400', 'Brufen', 'Tablet', 4.20, 'NSAID pain reliever and anti-inflammatory for fever, dental pain, arthritis, and muscle sprains.', 'Take 1 tablet after food every 8 hours. Avoid in stomach ulcers, kidney disease, pregnancy, or uncontrolled high blood pressure.', 0, NULL),
       (2, 'Aspirin 100mg Cardio', 'BAR-ASP-100', 'Bayer', 'Enteric Tablet', 3.90, 'Low-dose antiplatelet aspirin for cardiovascular protection and blood clot prevention.', 'Take 1 tablet daily after lunch. Avoid in bleeding disorders, stomach ulcers, asthma triggered by NSAIDs, or children under 16.', 0, NULL),
-      (1, 'Amlodipine 5mg', 'BAR-AML-005', 'Pfizer', 'Tablet', 10.50, 'Calcium channel blocker for high blood pressure (hypertension) and angina management.', 'Take 1 tablet once daily at the same time each day. Monitor blood pressure regularly.', 1, NULL),
-      (1, 'Lisinopril 10mg', 'BAR-LIS-010', 'AstraZeneca', 'Tablet', 11.00, 'ACE inhibitor prescribed to lower high blood pressure and protect heart and kidney function.', 'Take 1 tablet once daily. Avoid during pregnancy. Monitor blood pressure.', 1, NULL),
-      (1, 'Losartan 50mg', 'BAR-LOS-050', 'MSD', 'Film-Coated Tablet', 13.50, 'Angiotensin receptor blocker (ARB) for hypertension and diabetic kidney protection.', 'Take 1 tablet once daily with or without food. Avoid in pregnancy.', 1, NULL),
+      (1, 'Amlodipine 5mg', 'BAR-AML-005', 'Pfizer Consumer', 'Tablet', 10.50, 'Calcium channel blocker for high blood pressure and angina management.', 'Take 1 tablet once daily at the same time each day. Monitor blood pressure regularly.', 1, NULL),
+      (1, 'Lisinopril 10mg', 'BAR-LIS-010', 'AstraZeneca', 'Tablet', 11.00, 'ACE inhibitor prescribed to lower blood pressure and protect heart and kidney function.', 'Take 1 tablet once daily. Avoid in pregnancy.', 1, NULL),
+      (1, 'Losartan 50mg', 'BAR-LOS-050', 'MSD', 'Film-Coated Tablet', 13.50, 'Angiotensin receptor blocker (ARB) for blood pressure and kidney protection.', 'Take 1 tablet daily with or without food. Avoid in pregnancy.', 1, NULL),
       (1, 'Metformin 500mg', 'BAR-MET-500', 'Merck', 'Tablet', 7.50, 'First-line oral medication for type 2 diabetes and blood sugar control.', 'Take 1 tablet with meals once or twice daily as directed by your doctor. Avoid in severe kidney disease.', 1, NULL),
       (2, 'Omeprazole 20mg', 'BAR-OME-020', 'AstraZeneca', 'Gastro-Resistant Capsule', 8.40, 'Proton pump inhibitor (PPI) for acid reflux, heartburn, gastritis, and stomach ulcer protection.', 'Take 1 capsule 30 minutes before breakfast daily.', 0, NULL),
       (2, 'Cetirizine 10mg', 'BAR-CET-010', 'UCB Pharma', 'Tablet', 4.00, 'Non-drowsy second-generation antihistamine for seasonal allergies, sneezing, and hives.', 'Take 1 tablet once daily, preferably in the evening.', 0, NULL),
@@ -111,55 +95,86 @@ export async function initializeDatabase() {
   // Step 5: Seed user, pharmacist, and patient
   const defaultPassHash = await bcrypt.hash('123456', 10);
 
-  // 1. Pharmacist account in user & pharmacist table
-  const [pharmaUser] = await dbConn.query('SELECT id FROM `user` WHERE email = ?', ['pharma@gmail.com']);
+  // 1. Pharmacist account
+  const [pharmaUser] = await dbConn.query(
+    'SELECT id FROM user WHERE email = ?',
+    ['pharma@gmail.com']
+  );
+
   let adminUserId;
+
   if (pharmaUser.length === 0) {
     console.log('Seeding Pharmacist user in user & pharmacist table...');
+
     const [res] = await dbConn.query(
-      `INSERT INTO \`user\` (email, password, phone, role) VALUES ('pharma@gmail.com', ?, '+961 1 200 300', 'admin')`,
+      INSERT INTO \`user\ (email, password, phone, role)
+       VALUES ('pharma@gmail.com', ?, '+961 1 200 300', 'admin')`,
       [defaultPassHash]
     );
+
     adminUserId = res.insertId;
+
     await dbConn.query(
-      `INSERT INTO pharmacist (user_id, full_name, certificates, is_active) VALUES (?, 'PharmaGo Chief Pharmacist', 'PharmD, Licensed Clinical Pharmacist #9842', 1)`,
+      `INSERT INTO pharmacist (user_id, full_name, certificates, is_active)
+       VALUES (?, 'PharmaGo Chief Pharmacist', 'PharmD, Licensed Clinical Pharmacist #9842', 1)`,
       [adminUserId]
     );
+
   } else {
     adminUserId = pharmaUser[0].id;
   }
 
-  // 2. Patient account in user & patient table
-  const [custUser] = await dbConn.query('SELECT id FROM `user` WHERE email = ?', ['zahraa@gmail.com']);
+  // 2. Patient account
+  const [custUser] = await dbConn.query(
+    'SELECT id FROM user WHERE email = ?',
+    ['zahraa@gmail.com']
+  );
+
   let zahraaUserId;
+
   if (custUser.length === 0) {
     console.log('Seeding Patient user in user & patient table...');
+
     const [res] = await dbConn.query(
-      `INSERT INTO \`user\` (email, password, phone, role) VALUES ('zahraa@gmail.com', ?, '+961 70 123 456', 'customer')`,
+      INSERT INTO \`user\ (email, password, phone, role)
+       VALUES ('zahraa@gmail.com', ?, '+961 70 123 456', 'customer')`,
       [defaultPassHash]
     );
+
     zahraaUserId = res.insertId;
+
     await dbConn.query(
       `INSERT INTO patient (user_id, full_name, date_of_birth, gender, blood_group, health_notes, is_active)
        VALUES (?, 'Zahraa Farhat', '2002-05-14', 'Female', 'O+', 'Prefers evening delivery to Beirut address.', 1)`,
       [zahraaUserId]
     );
+
   } else {
     zahraaUserId = custUser[0].id;
   }
 
   // Step 6: Seed orders & relation contains
-  const [existingOrders] = await dbConn.query('SELECT id FROM orders WHERE user_id = ?', [zahraaUserId]);
+  const [existingOrders] = await dbConn.query(
+    'SELECT id FROM orders WHERE user_id = ?',
+    [zahraaUserId]
+  );
+
   if (existingOrders.length === 0) {
+
     console.log('Seeding orders and relation contains for Zahraa Farhat...');
+
     // Order 1: Delivered
     const [order1] = await dbConn.query(
-      `INSERT INTO orders (user_id, discount_amount, payment_status, order_status, shipping_address, contact_phone, order_notes)
+      `INSERT INTO orders
+       (user_id, discount_amount, payment_status, order_status, shipping_address, contact_phone, order_notes)
        VALUES (?, 0.00, 'paid', 'Delivered', 'Hamra Street, Building 14, 3rd Floor, Beirut', '+961 70 123 456', 'Please call upon arrival.')`,
       [zahraaUserId]
     );
+
     await dbConn.query(
-      `INSERT INTO \`contains\` (order_id, product_id, quantity, unit_price, frequency, date) VALUES
+      INSERT INTO \`contains\
+       (order_id, product_id, quantity, unit_price, frequency, date)
+       VALUES
        (?, 1, 2, 4.50, 'Twice daily as needed', CURDATE()),
        (?, 6, 1, 5.75, 'Once daily in the morning', CURDATE())`,
       [order1.insertId, order1.insertId]
@@ -167,35 +182,51 @@ export async function initializeDatabase() {
 
     // Order 2: Approved
     const [order2] = await dbConn.query(
-      `INSERT INTO orders (user_id, discount_amount, payment_status, order_status, shipping_address, contact_phone, order_notes)
+      `INSERT INTO orders
+       (user_id, discount_amount, payment_status, order_status, shipping_address, contact_phone, order_notes)
        VALUES (?, 0.00, 'paid', 'Approved', 'Hamra Street, Building 14, 3rd Floor, Beirut', '+961 70 123 456', 'Prescription verified.')`,
       [zahraaUserId]
     );
+
     await dbConn.query(
-      `INSERT INTO \`contains\` (order_id, product_id, quantity, unit_price, frequency, date) VALUES
+      INSERT INTO \`contains\
+       (order_id, product_id, quantity, unit_price, frequency, date)
+       VALUES
        (?, 4, 1, 24.00, 'Once daily at bedtime', CURDATE()),
        (?, 7, 1, 22.00, 'Daily before sun exposure', CURDATE())`,
       [order2.insertId, order2.insertId]
     );
   }
 
-  // Step 7: Seed health assessments (with date; removed risk_level, recommendations, assessment_type, systolic_bp, blood_glucose_mg_dl)
-  const [assessments] = await dbConn.query('SELECT id FROM health_assessments WHERE user_id = ?', [zahraaUserId]);
+  // Step 7: Seed health assessments
+  const [assessments] = await dbConn.query(
+    'SELECT id FROM health_assessments WHERE user_id = ?',
+    [zahraaUserId]
+  );
+
   if (assessments.length === 0) {
     console.log('Seeding health assessments...');
+
     await dbConn.query(
-      `INSERT INTO health_assessments (user_id, height_cm, weight_kg, diastolic_bp, risk_score, date)
+      `INSERT INTO health_assessments
+       (user_id, height_cm, weight_kg, diastolic_bp, risk_score, date)
        VALUES (?, 165.00, 60.00, 76, 1, CURDATE())`,
       [zahraaUserId]
     );
   }
 
-  // Step 8: Seed refill reminders (removed medication_name, days_supply, quantity_remaining)
-  const [refills] = await dbConn.query('SELECT id FROM refill_reminders WHERE user_id = ?', [zahraaUserId]);
+  // Step 8: Seed refill reminders
+  const [refills] = await dbConn.query(
+    'SELECT id FROM refill_reminders WHERE user_id = ?',
+    [zahraaUserId]
+  );
+
   if (refills.length === 0) {
     console.log('Seeding refill reminders...');
+
     await dbConn.query(
-      `INSERT INTO refill_reminders (user_id, product_id, dosage, frequency, reminder_time, next_refill_date, status, notification_notes)
+      `INSERT INTO refill_reminders
+       (user_id, product_id, dosage, frequency, reminder_time, next_refill_date, status, notification_notes)
        VALUES
        (?, 6, '1 Effervescent Tablet', 'Daily', '09:00:00', DATE_ADD(CURDATE(), INTERVAL 5 DAY), 'active', 'Take after breakfast dissolved in 200ml water.'),
        (?, 5, '1 Coated Tablet', 'Daily', '13:00:00', DATE_ADD(CURDATE(), INTERVAL 10 DAY), 'active', 'Take daily with lunch.')`,
@@ -203,12 +234,18 @@ export async function initializeDatabase() {
     );
   }
 
-  // Step 9: Seed consultations (removed sender_name, sender_email, sender_phone)
-  const [consults] = await dbConn.query('SELECT id FROM consultations WHERE user_id = ?', [zahraaUserId]);
+  // Step 9: Seed consultations
+  const [consults] = await dbConn.query(
+    'SELECT id FROM consultations WHERE user_id = ?',
+    [zahraaUserId]
+  );
+
   if (consults.length === 0) {
     console.log('Seeding consultations...');
+
     await dbConn.query(
-      `INSERT INTO consultations (type, user_id, pharmacist_id, subject, question, urgency, status, pharmacist_reply, replied_at)
+      `INSERT INTO consultations
+       (type, user_id, pharmacist_id, subject, question, urgency, status, pharmacist_reply, replied_at)
        VALUES
        ('consultation', ?, ?, 'Best time to take Vitamin C + Zinc with meals?', 'Hello Doctor, I take an effervescent Vitamin C + Zinc tablet every morning. Does it help if I take it alongside my morning meal?', 'Low', 'Answered', 'Hello Zahraa! Taking Vitamin C with your morning meal enhances the absorption of dietary nutrients while minimizing stomach sensitivity.', NOW()),
        ('consultation', ?, NULL, 'Sunscreen recommendation under makeup for sensitive skin', 'Is La Roche-Posay Anthelios SPF50+ Fluid suitable for daily wear under makeup without clogging pores?', 'Medium', 'Open', NULL, NULL),
@@ -218,6 +255,7 @@ export async function initializeDatabase() {
   }
 
   await dbConn.end();
+
   console.log('Database initialization completed successfully according to updated schema.');
 }
 
